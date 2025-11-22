@@ -1,4 +1,5 @@
 from ..core.base import BaseValidator
+from ..core.result import ValidationResult
 import random
 
 class CPF(BaseValidator):
@@ -63,3 +64,46 @@ class CPF(BaseValidator):
         
         cpf = "".join(map(str, digits))
         return cls.format(cpf)
+
+    @classmethod
+    def get_origin(cls, doc: str) -> str:
+        """
+        Returns the Fiscal Region of origin based on the 9th digit.
+        """
+        doc = cls.clean(doc)
+        if not cls.validate(doc):
+            return None
+            
+        digit = int(doc[8])
+        regions = {
+            1: "DF, GO, MS, MT, TO",
+            2: "AC, AM, AP, PA, RO, RR",
+            3: "CE, MA, PI",
+            4: "AL, PB, PE, RN",
+            5: "BA, SE",
+            6: "MG",
+            7: "ES, RJ",
+            8: "SP",
+            9: "PR, SC",
+            0: "RS"
+        }
+        return regions.get(digit, "Unknown")
+
+    @classmethod
+    def get_validation_pattern(cls) -> str:
+        return r"^\d{3}\.\d{3}\.\d{3}-\d{2}$"
+
+    @classmethod
+    def check(cls, doc: str) -> ValidationResult:
+        clean_doc = cls.clean(doc)
+        
+        if len(clean_doc) != 11:
+             return ValidationResult(False, "LENGTH_ERROR", "CPF must have 11 digits")
+             
+        if clean_doc == clean_doc[0] * 11:
+             return ValidationResult(False, "INVALID_DIGITS", "CPF cannot have all digits equal")
+             
+        if not cls.validate(doc):
+             return ValidationResult(False, "CHECKSUM_ERROR", "Invalid check digits")
+             
+        return ValidationResult(True)

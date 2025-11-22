@@ -5,6 +5,21 @@ Todas as mudanças notáveis neste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.0.1] - 2025-11-22
+
+### Adicionado
+- Extração de metadados de documentos (CURP, CPF, CUIT)
+- Mascaramento de privacidade para logs
+- Integração com Django (campos de modelo personalizados)
+- Otimizações para ciência de dados (validação vetorizada)
+- Ferramenta CLI para geração e validação
+- Funcionalidade de busca e extração em textos não estruturados
+
+### Melhorado
+- Validações específicas por país aprimoradas
+- Cobertura de testes expandida
+- Documentação atualizada
+
 ## [1.0.0] - 2025-11-21
 
 ### Adicionado

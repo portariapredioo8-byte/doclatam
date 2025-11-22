@@ -9,8 +9,12 @@ class RFC(BaseValidator):
     """
 
     @classmethod
+    def clean(cls, doc: str) -> str:
+        return doc.upper().replace(' ', '').replace('-', '')
+
+    @classmethod
     def validate(cls, doc: str) -> bool:
-        doc = doc.upper().replace(' ', '').replace('-', '')
+        doc = cls.clean(doc)
         
         if len(doc) not in [12, 13]:
             return False
@@ -46,7 +50,7 @@ class RFC(BaseValidator):
 
     @classmethod
     def format(cls, doc: str) -> str:
-        doc = doc.upper().replace(' ', '').replace('-', '')
+        doc = cls.clean(doc)
         if not cls.validate(doc):
              raise ValueError("Invalid RFC format")
         return doc

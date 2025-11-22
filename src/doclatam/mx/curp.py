@@ -8,8 +8,12 @@ class CURP(BaseValidator):
     """
 
     @classmethod
+    def clean(cls, doc: str) -> str:
+        return doc.upper().replace(' ', '').replace('-', '')
+
+    @classmethod
     def validate(cls, doc: str) -> bool:
-        doc = doc.upper().replace(' ', '')
+        doc = cls.clean(doc)
         
         if len(doc) != 18:
             return False
@@ -63,7 +67,7 @@ class CURP(BaseValidator):
 
     @classmethod
     def format(cls, doc: str) -> str:
-        doc = doc.upper().replace(' ', '')
+        doc = cls.clean(doc)
         if not cls.validate(doc):
              raise ValueError("Invalid CURP format")
         return doc
@@ -98,3 +102,31 @@ class CURP(BaseValidator):
         dv = 0 if remainder == 0 else 10 - remainder
         
         return cls.format(base + str(dv))
+
+    @classmethod
+    def get_metadata(cls, doc: str) -> dict:
+        """
+        Extracts metadata from the CURP.
+        Returns: {'birth_date': 'YYYY-MM-DD', 'gender': 'H/M', 'state': 'XX'}
+        """
+        doc = cls.clean(doc)
+        if not cls.validate(doc):
+            return None
+        
+        yy = doc[4:6]
+        mm = doc[6:8]
+        dd = doc[8:10]
+        gender = doc[10]
+        state = doc[11:13]
+        century_indicator = doc[16]
+        
+        if century_indicator.isdigit():
+            year = f"19{yy}"
+        else:
+            year = f"20{yy}"
+            
+        return {
+            'birth_date': f"{year}-{mm}-{dd}",
+            'gender': gender,
+            'state': state
+        }

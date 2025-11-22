@@ -54,5 +54,22 @@ class CUIT(BaseValidator):
         
         return cls.format(doc + str(calculated_digit))
 
+    @classmethod
+    def get_type(cls, doc: str) -> str:
+        """
+        Returns the type of CUIT (Empresa or Pessoa Física).
+        """
+        doc = cls.clean(doc)
+        if not cls.validate(doc):
+            return None
+            
+        prefix = doc[:2]
+        if prefix in ['20', '23', '24', '27']:
+            return "Pessoa Física"
+        elif prefix in ['30', '33', '34']:
+            return "Empresa"
+        else:
+            return "Outros"
+
 # Alias for CUIL
 CUIL = CUIT

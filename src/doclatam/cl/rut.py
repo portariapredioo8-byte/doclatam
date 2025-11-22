@@ -6,9 +6,13 @@ class RUT(BaseValidator):
     """
 
     @classmethod
+    def clean(cls, doc: str) -> str:
+        return doc.upper().replace('.', '').replace('-', '').replace(' ', '')
+
+    @classmethod
     def validate(cls, doc: str) -> bool:
         # Clean but keep 'K' if present
-        doc = doc.upper().replace('.', '').replace('-', '').replace(' ', '')
+        doc = cls.clean(doc)
         
         if len(doc) < 2:
             return False
@@ -44,7 +48,7 @@ class RUT(BaseValidator):
 
     @classmethod
     def format(cls, doc: str) -> str:
-        doc = doc.upper().replace('.', '').replace('-', '').replace(' ', '')
+        doc = cls.clean(doc)
         if len(doc) < 2:
             raise ValueError("Invalid RUT length")
             

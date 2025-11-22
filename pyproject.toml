@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "doclatam"
-version = "1.0.0"
+version = "1.0.1"
 authors = [
   { name="Sanches Tech", email="contact@sanchestech.com" },
 ]
@@ -30,12 +30,16 @@ license = {text = "MIT"}
 
 [project.optional-dependencies]
 pydantic = ["pydantic>=2.0.0"]
+django = ["django>=3.0"]
+cli = ["pyperclip"]
 dev = [
     "pytest>=7.0.0",
     "hypothesis>=6.0.0",
     "coverage>=7.0.0",
     "black>=23.0.0",
     "mypy>=1.0.0",
+    "django>=3.0",
+    "pyperclip",
 ]
 
 [project.urls]
@@ -44,6 +48,9 @@ dev = [
 "Documentation" = "https://github.com/sanchestech/doclatam#readme"
 "Source Code" = "https://github.com/sanchestech/doclatam"
 "Changelog" = "https://github.com/sanchestech/doclatam/blob/main/CHANGELOG.md"
+
+[project.scripts]
+doclatam = "doclatam.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
