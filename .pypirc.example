@@ -1,0 +1,24 @@
+# Exemplo de arquivo .pypirc
+# 
+# INSTRUÇÕES:
+# 1. Copie este arquivo para: C:\Users\VISION\.pypirc
+# 2. Substitua os tokens pelos seus tokens reais do PyPI
+# 3. NUNCA commite este arquivo no Git (já está no .gitignore)
+#
+# Como obter tokens:
+# - TestPyPI: https://test.pypi.org/manage/account/token/
+# - PyPI: https://pypi.org/manage/account/token/
+
+[distutils]
+index-servers =
+    pypi
+    testpypi
+
+[pypi]
+username = __token__
+password = pypi-SEU_TOKEN_DO_PYPI_AQUI
+
+[testpypi]
+username = __token__
+password = pypi-SEU_TOKEN_DO_TESTPYPI_AQUI
+repository = https://test.pypi.org/legacy/

@@ -4,6 +4,7 @@
 
 Desenvolvida pela **Sanches Tech**, a DocLatam oferece validação robusta, geração de dados e integração nativa com frameworks modernos para **11 países latino-americanos**.
 
+[![PyPI version](https://img.shields.io/pypi/v/doclatam.svg)](https://pypi.org/project/doclatam/)
 [![Tests](https://img.shields.io/badge/tests-57%20passed-success)](https://github.com/sanchestech/doclatam)
 [![Coverage](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/sanchestech/doclatam)
 [![Python](https://img.shields.io/badge/python-3.7%2B-blue)](https://www.python.org/)
